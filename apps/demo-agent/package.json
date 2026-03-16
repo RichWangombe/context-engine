@@ -1,0 +1,15 @@
+{
+  "name": "@context-engine/demo-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup src/index.ts --format esm",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@context-engine/sdk": "workspace:*",
+    "@context-engine/shared": "workspace:*"
+  }
+}

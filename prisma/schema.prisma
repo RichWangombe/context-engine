@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ContextTransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ContextMode {
+  ECONOMY
+  BALANCED
+  PRECISION
+}
+
+enum PolicyStatus {
+  APPROVED
+  REDACTED
+  BLOCKED
+}
+
+enum TransactionEventType {
+  BEGIN
+  ROUTED
+  COMPRESSED
+  POLICY_APPLIED
+  COMPLETED
+  FAILED
+}
+
+model ContextTransaction {
+  id                     String                   @id @default(cuid())
+  orgId                  String
+  projectId              String
+  agentId                String
+  status                 ContextTransactionStatus @default(PENDING)
+  taskType               String
+  taskQuery              String                   @db.Text
+  taskMetadata           Json?
+  riskLevel              RiskLevel
+  mode                   ContextMode
+  tokenBudget            Int
+  candidateCount         Int
+  selectedCount          Int                      @default(0)
+  inputTokenEstimate     Int                      @default(0)
+  selectedTokenEstimate  Int                      @default(0)
+  compressedTokenEstimate Int                     @default(0)
+  tokenSavings           Int                      @default(0)
+  routingStrategy        String
+  compressionStrategy    String
+  policyStatus           PolicyStatus             @default(APPROVED)
+  routingDecision        Json
+  compressionResult      Json
+  policyResult           Json
+  contextPackage         Json
+  observability          Json
+  execution              Json?
+  outcome                Json?
+  tags                   Json?
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+  completedAt            DateTime?
+  candidates             ContextCandidate[]
+  events                 ContextTransactionEvent[]
+
+  @@index([orgId, createdAt])
+  @@index([projectId, createdAt])
+  @@index([status, createdAt])
+}
+
+model ContextCandidate {
+  id               String             @id @default(cuid())
+  transactionId    String
+  transaction      ContextTransaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  chunkId          String
+  sourceId         String
+  sourceType       String
+  title            String?
+  content          String             @db.Text
+  tokenCount       Int
+  metadata         Json?
+  routingScore     Float
+  selected         Boolean            @default(false)
+  selectedReason   String
+  position         Int?
+  compressedContent String?           @db.Text
+  createdAt        DateTime           @default(now())
+
+  @@unique([transactionId, chunkId])
+  @@index([transactionId, selected])
+}
+
+model ContextTransactionEvent {
+  id            String               @id @default(cuid())
+  transactionId String
+  transaction   ContextTransaction   @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  type          TransactionEventType
+  phase         String
+  message       String
+  payload       Json
+  createdAt     DateTime             @default(now())
+
+  @@index([transactionId, createdAt])
+}

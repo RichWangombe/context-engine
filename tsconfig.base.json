@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@context-engine/shared": ["packages/shared/src/index.ts"],
+      "@context-engine/routing": ["packages/routing/src/index.ts"],
+      "@context-engine/compression": ["packages/compression/src/index.ts"],
+      "@context-engine/policy": ["packages/policy/src/index.ts"],
+      "@context-engine/observability": ["packages/observability/src/index.ts"],
+      "@context-engine/core": ["packages/core/src/index.ts"],
+      "@context-engine/sdk": ["packages/sdk/src/index.ts"]
+    },
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "types": ["node"]
+  }
+}

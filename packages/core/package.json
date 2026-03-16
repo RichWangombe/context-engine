@@ -1,0 +1,25 @@
+{
+  "name": "@context-engine/core",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@context-engine/compression": "workspace:*",
+    "@context-engine/observability": "workspace:*",
+    "@context-engine/policy": "workspace:*",
+    "@context-engine/routing": "workspace:*",
+    "@context-engine/shared": "workspace:*"
+  }
+}
