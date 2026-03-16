@@ -1,1 +1,0 @@
-Initial Context Engine scaffold: compile-verified monorepo

@@ -3,8 +3,10 @@ node_modules
 dist
 coverage
 .turbo
+*.tsbuildinfo
 .env
 .env.local
 .env.*.local
 pnpm-lock.yaml
 prisma/dev.db
+COMMIT_MESSAGE.txt
