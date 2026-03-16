@@ -1,0 +1,54 @@
+{
+  "orgId": "hackathon",
+  "projectId": "context-engine",
+  "agentId": "manual-runtime-test",
+  "task": {
+    "type": "analysis",
+    "query": "Why is Context Engine more than basic retrieval?",
+    "riskLevel": "medium",
+    "mode": "balanced",
+    "tokenBudget": 1400,
+    "metadata": {
+      "source": "manual-runtime-test"
+    }
+  },
+  "candidateChunks": [
+    {
+      "chunkId": "ctxn-thesis",
+      "sourceId": "architecture",
+      "sourceType": "document",
+      "title": "Context Transactions",
+      "content": "Context Transactions are the atomic, auditable, replayable unit of context passed into an AI reasoning step. They capture routing, compression, policy, and outcome telemetry.",
+      "relevanceScore": 0.98,
+      "metadata": {}
+    },
+    {
+      "chunkId": "rag-gap",
+      "sourceId": "market-notes",
+      "sourceType": "document",
+      "title": "Why RAG alone is insufficient",
+      "content": "Traditional retrieval systems rarely provide deterministic records of what the model actually saw. They lack explicit context budgeting, auditability, and policy-aware reasoning control.",
+      "relevanceScore": 0.93,
+      "metadata": {}
+    },
+    {
+      "chunkId": "operator-email",
+      "sourceId": "ops-note",
+      "sourceType": "ticket",
+      "title": "Operator escalation",
+      "content": "For escalation contact ops-owner@contextengine.dev. This should be governed before prompt delivery.",
+      "relevanceScore": 0.61,
+      "metadata": {}
+    },
+    {
+      "chunkId": "noise",
+      "sourceId": "misc",
+      "sourceType": "document",
+      "title": "Unrelated GPU note",
+      "content": "GPU instances can be resized on demand. This note is mostly unrelated to the core transaction thesis.",
+      "relevanceScore": 0.12,
+      "metadata": {}
+    }
+  ],
+  "tags": ["runtime-proof", "manual-test"]
+}

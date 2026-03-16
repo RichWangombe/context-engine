@@ -4,6 +4,8 @@ dist
 coverage
 .turbo
 *.tsbuildinfo
+*.log
+*-response.json
 .env
 .env.local
 .env.*.local

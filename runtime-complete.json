@@ -1,0 +1,22 @@
+{
+  "execution": {
+    "provider": "deterministic-runtime-proof",
+    "model": "gradient-simulated-v1",
+    "latencyMs": 420,
+    "promptTokens": 206,
+    "completionTokens": 120,
+    "totalTokens": 326,
+    "responseText": "Context Engine is more than basic retrieval because it converts context handling into a deterministic, auditable transaction lifecycle with routing, compression, policy enforcement, and outcome telemetry.",
+    "metadata": {
+      "source": "manual-runtime-test"
+    }
+  },
+  "outcome": {
+    "status": "success",
+    "summary": "Completed the first manual runtime-proof transaction.",
+    "score": 0.94,
+    "metadata": {
+      "reviewed": true
+    }
+  }
+}
