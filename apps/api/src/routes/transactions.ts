@@ -7,6 +7,7 @@ import {
   completeTransactionRequestSchema
 } from "@context-engine/shared";
 import {
+  buildContextTransactionReplay,
   beginContextTransaction,
   prepareTransactionCompletion
 } from "@context-engine/core";
@@ -41,6 +42,19 @@ export const registerTransactionRoutes = async (
     }
 
     return transaction;
+  });
+
+  app.get("/v1/transactions/:id/replay", async (request, reply) => {
+    const params = transactionParamsSchema.parse(request.params);
+    const transaction = await repository.getById(params.id);
+
+    if (!transaction) {
+      return reply.code(404).send({
+        message: "Transaction not found."
+      });
+    }
+
+    return buildContextTransactionReplay(transaction);
   });
 
   app.post("/v1/transactions/begin", async (request, reply) => {

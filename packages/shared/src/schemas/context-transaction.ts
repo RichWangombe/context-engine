@@ -82,6 +82,13 @@ export const contextPackageSchema = z.object({
   tokenBudget: z.number().int().positive()
 });
 
+export const contextTransactionReplayModelInputSchema = z.object({
+  systemInstructions: z.array(z.string()),
+  finalContext: z.string().min(1),
+  selectedChunkIds: z.array(z.string()),
+  tokenBudget: z.number().int().positive()
+});
+
 export const observabilityMetricsSchema = z.object({
   inputTokenEstimate: z.number().int().nonnegative(),
   selectedTokenEstimate: z.number().int().nonnegative(),
@@ -168,6 +175,21 @@ export const contextTransactionDetailSchema = contextTransactionSummarySchema.ex
   tags: z.array(z.string()).default([])
 });
 
+export const contextTransactionReplaySchema = z.object({
+  version: z.literal("ctxn-replay-v1"),
+  transactionId: z.string(),
+  replayKey: z.string().length(64),
+  status: z.enum(transactionStatuses),
+  policyStatus: z.enum(policyStatuses),
+  createdAt: z.string().datetime(),
+  completedAt: z.string().datetime().nullable().optional(),
+  task: contextTransactionTaskSchema,
+  modelInput: contextTransactionReplayModelInputSchema,
+  routingDecision: routingDecisionSchema,
+  compressionResult: compressionResultSchema,
+  policyResult: policyResultSchema
+});
+
 export const listTransactionsResponseSchema = z.object({
   transactions: z.array(contextTransactionSummarySchema)
 });
@@ -184,6 +206,9 @@ export type RoutingDecision = z.infer<typeof routingDecisionSchema>;
 export type CompressionResult = z.infer<typeof compressionResultSchema>;
 export type PolicyResult = z.infer<typeof policyResultSchema>;
 export type ContextPackage = z.infer<typeof contextPackageSchema>;
+export type ContextTransactionReplayModelInput = z.infer<
+  typeof contextTransactionReplayModelInputSchema
+>;
 export type ObservabilityMetrics = z.infer<typeof observabilityMetricsSchema>;
 export type TransactionTimelineEvent = z.infer<typeof transactionTimelineEventSchema>;
 export type TransactionExecution = z.infer<typeof transactionExecutionSchema>;
@@ -193,4 +218,5 @@ export type CompleteTransactionRequest = z.infer<typeof completeTransactionReque
 export type ListTransactionsQuery = z.infer<typeof listTransactionsQuerySchema>;
 export type ContextTransactionSummary = z.infer<typeof contextTransactionSummarySchema>;
 export type ContextTransactionDetail = z.infer<typeof contextTransactionDetailSchema>;
+export type ContextTransactionReplay = z.infer<typeof contextTransactionReplaySchema>;
 export type ListTransactionsResponse = z.infer<typeof listTransactionsResponseSchema>;

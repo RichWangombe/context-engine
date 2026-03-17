@@ -92,6 +92,12 @@ const buildSystemInstructions = (task: ContextTransactionTask): string[] => [
     : "Return a direct answer grounded in the context package."
 ];
 
+const targetCompressionRatioByMode: Record<ContextTransactionTask["mode"], number> = {
+  economy: 0.4,
+  balanced: 0.55,
+  precision: 0.72
+};
+
 export interface CompressContextResult {
   candidates: RoutedCandidateChunk[];
   compressionResult: CompressionResult;
@@ -109,7 +115,17 @@ export const compressContext = ({
     .filter((candidate) => candidate.selected)
     .sort((left, right) => (left.position ?? 0) - (right.position ?? 0));
   const queryTerms = tokenize(task.query);
-  const perChunkBudget = Math.max(80, Math.floor(task.tokenBudget / Math.max(1, selectedChunks.length)));
+  const selectedTokenCount = selectedChunks.reduce(
+    (sum, candidate) => sum + candidate.estimatedTokenCount,
+    0
+  );
+  const perChunkBudget = Math.max(
+    24,
+    Math.floor(
+      (selectedTokenCount * targetCompressionRatioByMode[task.mode]) /
+        Math.max(1, selectedChunks.length)
+    )
+  );
 
   const compressedSelectedChunks = selectedChunks.map((candidate) => {
     const compressedContent = compressChunkContent(candidate, queryTerms, perChunkBudget);
@@ -121,10 +137,8 @@ export const compressContext = ({
   });
 
   const compressedContext = compressedSelectedChunks
-    .map((candidate, index) => {
-      const label = candidate.title ?? `${candidate.sourceType}:${candidate.sourceId}`;
-
-      return [`[${index + 1}] ${label}`, `chunkId=${candidate.chunkId}`, candidate.compressedContent ?? candidate.content]
+    .map((candidate) => {
+      return [`chunkId=${candidate.chunkId}`, candidate.compressedContent ?? candidate.content]
         .filter(Boolean)
         .join("\n");
     })
@@ -141,7 +155,7 @@ export const compressContext = ({
     (sum, candidate) => sum + candidate.estimatedTokenCount,
     0
   );
-  const compressedTokenCount = estimateTokenCount(finalContext);
+  const compressedTokenCount = estimateTokenCount(compressedContext);
   const compressionRatio =
     originalTokenCount === 0 ? 0 : Number((compressedTokenCount / originalTokenCount).toFixed(4));
 

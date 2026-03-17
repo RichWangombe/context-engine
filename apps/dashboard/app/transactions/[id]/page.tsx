@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { AppShell } from "../../../components/app-shell";
-import { getTransaction } from "../../../lib/api";
+import { getTransaction, getTransactionReplay } from "../../../lib/api";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   dateStyle: "medium",
@@ -15,7 +15,7 @@ export default async function TransactionDetailPage({
 }) {
   try {
     const { id } = await params;
-    const transaction = await getTransaction(id);
+    const [transaction, replay] = await Promise.all([getTransaction(id), getTransactionReplay(id)]);
 
     return (
       <AppShell eyebrow="Transaction Detail" title={transaction.task.query}>
@@ -83,6 +83,41 @@ export default async function TransactionDetailPage({
             <p className="mt-2 text-sm text-ink/68">
               Flags: {transaction.policyResult.flags.join(", ") || "none"}
             </p>
+          </article>
+        </section>
+
+        <section className="mt-6 grid gap-4 md:grid-cols-[0.75fr_1.25fr]">
+          <article className="panel rounded-[24px] p-5">
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-ink/48">Replay</p>
+            <div className="mt-4 grid gap-4">
+              <div>
+                <p className="text-sm text-ink/55">Replay key</p>
+                <p className="mt-2 break-all font-[var(--font-mono)] text-xs leading-6 text-ink/72">
+                  {replay.replayKey}
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-ink/55">System instructions</p>
+                <div className="mt-2 grid gap-2">
+                  {replay.modelInput.systemInstructions.map((instruction) => (
+                    <p
+                      key={instruction}
+                      className="rounded-[16px] border border-ink/8 bg-white/70 px-3 py-2 text-sm text-ink/72"
+                    >
+                      {instruction}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </article>
+          <article className="panel rounded-[24px] p-5">
+            <p className="font-mono text-xs uppercase tracking-[0.24em] text-ink/48">
+              Deterministic Model Input
+            </p>
+            <pre className="mt-4 overflow-x-auto whitespace-pre-wrap rounded-[20px] bg-ink p-4 font-[var(--font-mono)] text-xs leading-6 text-canvas">
+              {JSON.stringify(replay.modelInput, null, 2)}
+            </pre>
           </article>
         </section>
 

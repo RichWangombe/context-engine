@@ -59,7 +59,7 @@ const beginRequest: BeginTransactionRequest = {
     query: "Explain why Context Engine is more than a generic RAG layer.",
     riskLevel: "medium",
     mode: "balanced",
-    tokenBudget: 1400,
+    tokenBudget: 145,
     metadata: {
       runKind: "demo"
     }
@@ -100,9 +100,11 @@ const run = async () => {
       }
     }
   });
+  const replay = await client.transactions.replay(completed.id);
 
   console.log(`Transaction completed: ${completed.id}`);
   console.log(`Dashboard URL: http://localhost:3000/transactions/${completed.id}`);
+  console.log(`Replay key: ${replay.replayKey}`);
   console.log(`Policy status: ${completed.policyResult.status}`);
   console.log(`Token savings: ${completed.observability.tokenSavings}`);
 };

@@ -1,8 +1,10 @@
 import {
   apiRoutes,
   contextTransactionDetailSchema,
+  contextTransactionReplaySchema,
   listTransactionsResponseSchema,
   type ContextTransactionDetail,
+  type ContextTransactionReplay,
   type ListTransactionsResponse
 } from "@context-engine/shared";
 
@@ -33,3 +35,6 @@ export const getTransactions = async (): Promise<ListTransactionsResponse["trans
 
 export const getTransaction = async (id: string): Promise<ContextTransactionDetail> =>
   fetchFromApi(apiRoutes.transactionById(id), contextTransactionDetailSchema);
+
+export const getTransactionReplay = async (id: string): Promise<ContextTransactionReplay> =>
+  fetchFromApi(apiRoutes.replayTransaction(id), contextTransactionReplaySchema);

@@ -4,12 +4,14 @@ import {
   beginTransactionRequestSchema,
   completeTransactionRequestSchema,
   contextTransactionDetailSchema,
+  contextTransactionReplaySchema,
   healthResponseSchema,
   listTransactionsQuerySchema,
   listTransactionsResponseSchema,
   type BeginTransactionRequest,
   type CompleteTransactionRequest,
   type ContextTransactionDetail,
+  type ContextTransactionReplay,
   type ListTransactionsQuery,
   type ListTransactionsResponse
 } from "@context-engine/shared";
@@ -86,6 +88,12 @@ export const createContextEngineClient = ({ baseUrl, headers }: ContextEngineCli
         url: buildUrl(baseUrl, apiRoutes.transactionById(id)),
         headers,
         schema: contextTransactionDetailSchema
+      }),
+    replay: (id: string): Promise<ContextTransactionReplay> =>
+      requestJson({
+        url: buildUrl(baseUrl, apiRoutes.replayTransaction(id)),
+        headers,
+        schema: contextTransactionReplaySchema
       }),
     begin: (input: BeginTransactionRequest): Promise<ContextTransactionDetail> =>
       requestJson({

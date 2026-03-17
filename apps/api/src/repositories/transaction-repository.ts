@@ -43,7 +43,7 @@ export class TransactionRepository {
     agentId: string;
     prepared: PreparedContextTransaction;
   }): Promise<ContextTransactionDetail> {
-    const transaction = await this.prisma.$transaction(async (tx) => {
+    const createdId = await this.prisma.$transaction(async (tx) => {
       const created = await tx.contextTransaction.create({
         data: {
           orgId: input.orgId,
@@ -107,12 +107,14 @@ export class TransactionRepository {
         });
       }
 
-      return tx.contextTransaction.findUniqueOrThrow({
-        where: {
-          id: created.id
-        },
-        include: detailInclude
-      });
+      return created.id;
+    });
+
+    const transaction = await this.prisma.contextTransaction.findUniqueOrThrow({
+      where: {
+        id: createdId
+      },
+      include: detailInclude
     });
 
     return mapTransactionDetail(transaction);
@@ -122,7 +124,7 @@ export class TransactionRepository {
     id: string,
     completion: PreparedTransactionCompletion
   ): Promise<ContextTransactionDetail> {
-    const transaction = await this.prisma.$transaction(async (tx) => {
+    await this.prisma.$transaction(async (tx) => {
       await tx.contextTransaction.update({
         where: {
           id
@@ -146,13 +148,13 @@ export class TransactionRepository {
           createdAt: new Date(completion.timelineEvent.createdAt)
         }
       });
+    });
 
-      return tx.contextTransaction.findUniqueOrThrow({
-        where: {
-          id
-        },
-        include: detailInclude
-      });
+    const transaction = await this.prisma.contextTransaction.findUniqueOrThrow({
+      where: {
+        id
+      },
+      include: detailInclude
     });
 
     return mapTransactionDetail(transaction);

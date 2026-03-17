@@ -2,6 +2,7 @@ import {
   beginTransactionRequestSchema,
   completeTransactionRequestSchema,
   contextTransactionDetailSchema,
+  contextTransactionReplaySchema,
   healthResponseSchema,
   listTransactionsQuerySchema,
   listTransactionsResponseSchema
@@ -12,6 +13,7 @@ export const apiRoutes = {
   transactions: "/v1/transactions",
   beginTransaction: "/v1/transactions/begin",
   transactionById: (id: string) => `/v1/transactions/${id}`,
+  replayTransaction: (id: string) => `/v1/transactions/${id}/replay`,
   completeTransaction: (id: string) => `/v1/transactions/${id}/complete`
 } as const;
 
@@ -25,6 +27,9 @@ export const apiContract = {
   },
   getTransaction: {
     response: contextTransactionDetailSchema
+  },
+  replayTransaction: {
+    response: contextTransactionReplaySchema
   },
   beginTransaction: {
     request: beginTransactionRequestSchema,
