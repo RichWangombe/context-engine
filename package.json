@@ -9,8 +9,11 @@
     "dev:dashboard": "dotenv -e .env -- pnpm --filter @context-engine/dashboard dev",
     "dev:demo-agent": "dotenv -e .env -- pnpm --filter @context-engine/demo-agent dev",
     "db:generate": "dotenv -e .env -- pnpm --filter @context-engine/api prisma:generate",
+    "db:bootstrap": "tsx scripts/bootstrap-db.ts",
     "db:migrate": "dotenv -e .env -- pnpm --filter @context-engine/api prisma:migrate",
-    "db:push": "dotenv -e .env -- pnpm --filter @context-engine/api prisma:push"
+    "db:push": "dotenv -e .env -- pnpm --filter @context-engine/api prisma:push",
+    "runtime:probe": "tsx scripts/runtime-probe.ts",
+    "seed:golden": "dotenv -e .env -- tsx scripts/seed-golden-transactions.ts"
   },
   "devDependencies": {
     "@prisma/client": "^6.6.0",
